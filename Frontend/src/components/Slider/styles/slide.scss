@@ -1,0 +1,176 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap");
+
+.slide {
+  border: none;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  font-family: "Barlow", sans-serif;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .left-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.95) 0%,
+        rgba(0, 0, 0, 0.65) 25%,
+        rgba(0, 0, 0, 0.2) 50%,
+        transparent 70%
+      ),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, transparent 20%),
+      linear-gradient(to left, rgba(0, 0, 0, 0.5) 0%, transparent 25%);
+    z-index: 1;
+  }
+
+  .content {
+    position: absolute;
+    inset: 0;
+    top: auto;
+    bottom: 20%;
+    z-index: 2;
+    padding: 0 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 100%;
+
+    .title {
+      h1 {
+        margin: 0;
+        font-size: clamp(2.5rem, 6vw, 7.5rem);
+        line-height: 0.95;
+        text-transform: uppercase;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        max-width: 50%;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    .info {
+      font-size: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+
+      span {
+        padding: 0 0.5rem;
+        font-weight: 600;
+        border-left: 1px solid rgba(255, 255, 255, 0.25);
+
+        &:first-child {
+          padding-left: 0;
+          border-left: none;
+        }
+      }
+
+      .year { color: rgba(255, 255, 255, 0.7); }
+      .director { color: rgba(255, 255, 255, 0.5); }
+      .duration { color: rgba(255, 255, 255, 0.5); }
+      .rating { color: rgba(255, 255, 255, 0.5); }
+
+      .imdb {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3rem;
+        color: #fdc700;
+        font-size: 1.1rem;
+        font-weight: 700;
+        border-left: none;
+      }
+    }
+
+    .description {
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.75);
+      max-width: 50ch;
+      width: 100%;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .btns {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-top: 0.5rem;
+
+      button {
+        cursor: pointer;
+        font-family: inherit;
+        transition: transform 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+
+        &:hover { transform: scale(1.04); }
+        &:active { transform: scale(0.98); }
+        &:focus-visible {
+          outline: 2px solid #fff;
+          outline-offset: 2px;
+        }
+      }
+
+      .play {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 3.25rem;
+        height: 3.25rem;
+        padding: 0;
+        border-radius: 50%;
+        background-color: #e50914;
+        color: #fff;
+        font-size: 1.5rem;
+        border: none;
+
+        &:hover { background-color: #f6121d; }
+
+        svg, i { pointer-events: none; }
+      }
+
+      .more-details {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.08);
+        font-size: 1rem;
+        font-weight: 500;
+        color: #e50914;
+        border: 1px solid #e5091470;
+        padding: 0.85rem 1.5rem;
+        border-radius: 4px;
+        backdrop-filter: blur(4px);
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.15);
+          border-color: #fff;
+        }
+      }
+    }
+  }
+
+  // Responsive scale-down on narrower slides
+  @media (max-width: 900px) {
+    .content {
+      padding: 0 1.5rem;
+      bottom: 6%;
+      .description { -webkit-line-clamp: 2; font-size: 0.9rem; }
+      .btns { gap: 0.75rem; }
+    }
+  }
+}
