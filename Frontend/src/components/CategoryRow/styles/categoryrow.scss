@@ -1,0 +1,91 @@
+$bg-primary: #0a0a0a;
+$bg-card: #111;
+$text-primary: #f0f0f0;
+$text-secondary: #a0a0a0;
+$text-muted: #555;
+$accent-red: #e50914;
+$accent-red-hover: #ff1a25;
+$border-subtle: rgba(255, 255, 255, 0.07);
+$border-light: rgba(255, 255, 255, 0.12);
+$radius-sm: 6px;
+$radius-md: 10px;
+$shadow-card: 0 4px 20px rgba(0, 0, 0, 0.5);
+
+.category-row {
+  padding: 32px 48px;
+
+  @media (max-width: 1024px) {
+    padding: 28px 32px;
+  }
+
+  @media (max-width: 640px) {
+    padding: 24px 16px;
+  }
+
+  // ── Header ──
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  &__title {
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: $text-primary;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    color: $accent-red;
+  }
+
+  &__arrows {
+    display: flex;
+    gap: 6px;
+  }
+
+  &__arrow {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid $border-subtle;
+    color: $text-secondary;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: $text-primary;
+      border-color: $border-light;
+    }
+  }
+
+  // ── Scroll container ──
+  &__scroll {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scroll-snap-type: x mandatory;
+
+    // Thin scrollbar
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}

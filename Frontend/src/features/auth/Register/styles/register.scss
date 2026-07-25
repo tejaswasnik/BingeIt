@@ -1,435 +1,320 @@
-// ─── Animation ───────────────────────────────────────────────────────────────
 @keyframes fadeSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-// ─── Page ────────────────────────────────────────────────────────────────────
 .register-page-wrapper {
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  overflow-x: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6rem 1rem 2rem;
-
-  // ── Background ──────────────────────────────────────────────────────────────
-  .background {
-    position: fixed;
-    inset: 0;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .black-gradient {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background:
-        linear-gradient(to right, rgba(0, 0, 0, 0.85), transparent 70%),
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 70%),
-        linear-gradient(to left, rgba(0, 0, 0, 0.85), transparent 70%),
-        linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 70%);
-    }
-  }
-
-  // ── Card ────────────────────────────────────────────────────────────────────
-  .register-container {
     position: relative;
-    z-index: 2;
     width: 100%;
-    max-width: 440px;
-    padding: 3rem 3.25rem;
-    border-radius: 0.75rem;
-
-    background: rgba(14, 14, 14, 0.55);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    box-shadow:
-      0 30px 80px rgba(0, 0, 0, 0.5),
-      0 0 50px rgba(229, 9, 20, 0.06);
-
+    min-height: 100vh;
+    overflow-x: hidden;
     display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 1rem 2rem;
 
-    animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .background {
+        position: fixed;
+        inset: 0;
 
-    // ── Header ──────────────────────────────────────────────────────────────
-    .top {
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-
-      .access {
-        border-left: 3px solid #e50914;
-        margin-bottom: 0.5rem;
-
-        p {
-          text-transform: uppercase;
-          font-size: 0.68rem;
-          letter-spacing: 0.15em;
-          padding: 0.2rem 0.65rem;
-          color: #e50914;
-          font-family: "Inter", sans-serif;
-          font-weight: 600;
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
         }
-      }
 
-      .heading {
-        h1 {
-          font-size: 2.25rem;
-          font-family: "Barlow Condensed", sans-serif;
-          font-weight: 700;
-          color: white;
-          text-transform: uppercase;
-          line-height: 1.1;
+        .black-gradient {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(to right, rgba(0, 0, 0, 0.85), transparent 70%),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 70%),
+                linear-gradient(to left, rgba(0, 0, 0, 0.85), transparent 70%),
+                linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 70%);
         }
-      }
-
-      .tagline {
-        margin-top: 0.35rem;
-
-        p {
-          font-size: 0.82rem;
-          font-family: "Barlow", sans-serif;
-          font-weight: 400;
-          color: rgba(255, 255, 255, 0.4);
-          line-height: 1.5;
-        }
-      }
     }
 
-    // ── Form ────────────────────────────────────────────────────────────────
-    .form-wrapper {
-      form {
+    .register-container {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 440px;
+        padding: 3rem 3.25rem;
+        border-radius: 0.75rem;
+
+        background: rgba(14, 14, 14, 0.55);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        box-shadow:
+            0 30px 80px rgba(0, 0, 0, 0.5),
+            0 0 50px rgba(229, 9, 20, 0.06);
+
         display: flex;
         flex-direction: column;
-        gap: 1rem;
-      }
+        gap: 1.5rem;
 
-      .inputs {
-        display: flex;
-        flex-direction: column;
-        gap: 1.1rem;
+        animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 
-        .form-input {
-          display: flex;
-          flex-direction: column;
-          gap: 0.5rem;
+        .top {
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
-          label {
-            font-size: 0.68rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.5);
-            font-weight: 600;
-            font-family: "Inter", sans-serif;
-          }
+            .access {
+                border-left: 3px solid #e50914;
+                margin-bottom: 0.5rem;
 
-          .input-wrapper {
-            position: relative;
-
-            .icon {
-              position: absolute;
-              left: 1rem;
-              top: 50%;
-              transform: translateY(-50%);
-              width: 18px;
-              height: 18px;
-              color: rgba(255, 255, 255, 0.3);
-              transition: color 0.25s ease;
-              pointer-events: none;
-            }
-
-            input {
-              width: 100%;
-              padding: 0.85rem 3rem 0.85rem 2.75rem;
-              border-radius: 0.5rem;
-              border: 1px solid rgba(255, 255, 255, 0.08);
-              background: rgba(255, 255, 255, 0.04);
-              color: white;
-              font-size: 0.9rem;
-              font-family: "Inter", sans-serif;
-              transition: all 0.25s ease;
-
-              &::placeholder {
-                color: rgba(255, 255, 255, 0.22);
-              }
-
-              &:hover {
-                border-color: rgba(255, 255, 255, 0.15);
-                background: rgba(255, 255, 255, 0.06);
-              }
-
-              &:focus {
-                outline: none;
-                border-color: #e50914;
-                background: rgba(255, 255, 255, 0.07);
-                box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.12);
-              }
-            }
-
-            // Icon highlight on focus
-            &:has(input:focus) .icon {
-              color: #e50914;
-            }
-
-            // ── Password Toggle ─────────────────────────────────────────────
-            .toggle-password {
-              position: absolute;
-              right: 0.75rem;
-              top: 50%;
-              transform: translateY(-50%);
-              background: none;
-              border: none;
-              cursor: pointer;
-              padding: 0.25rem;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              border-radius: 0.25rem;
-              transition: background 0.2s ease;
-
-              .eye-icon {
-                width: 18px;
-                height: 18px;
-                color: rgba(255, 255, 255, 0.3);
-                transition: color 0.25s ease;
-              }
-
-              &:hover {
-                background: rgba(255, 255, 255, 0.06);
-
-                .eye-icon {
-                  color: rgba(255, 255, 255, 0.6);
+                p {
+                    text-transform: uppercase;
+                    font-size: 0.68rem;
+                    letter-spacing: 0.15em;
+                    padding: 0.2rem 0.65rem;
+                    color: #e50914;
+                    font-family: "Inter", sans-serif;
+                    font-weight: 600;
                 }
-              }
             }
-          }
+
+            .heading {
+                h1 {
+                    font-size: 2.25rem;
+                    font-family: "Barlow Condensed", sans-serif;
+                    font-weight: 700;
+                    color: white;
+                    text-transform: uppercase;
+                    line-height: 1.1;
+                }
+            }
+
+            .tagline {
+                margin-top: 0.35rem;
+
+                p {
+                    font-size: 0.82rem;
+                    font-family: "Barlow", sans-serif;
+                    font-weight: 400;
+                    color: rgba(255, 255, 255, 0.4);
+                    line-height: 1.5;
+                }
+            }
         }
-      }
 
-      // ── Terms Checkbox ──────────────────────────────────────────────────
-      .terms {
-        margin-top: 0.25rem;
+        .form-wrapper {
+            form {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
 
-        .checkbox-wrapper {
-          display: flex;
-          align-items: flex-start;
-          gap: 0.65rem;
-          cursor: pointer;
+            .inputs {
+                display: flex;
+                flex-direction: column;
+                gap: 1.1rem;
 
-          input[type="checkbox"] {
-            position: absolute;
-            opacity: 0;
-            width: 0;
-            height: 0;
-          }
+                .form-input {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.5rem;
 
-          .custom-checkbox {
-            flex-shrink: 0;
-            width: 18px;
-            height: 18px;
-            border-radius: 0.25rem;
-            border: 1.5px solid rgba(255, 255, 255, 0.2);
-            background: rgba(255, 255, 255, 0.04);
+                    label {
+                        font-size: 0.68rem;
+                        letter-spacing: 0.14em;
+                        text-transform: uppercase;
+                        color: rgba(255, 255, 255, 0.5);
+                        font-weight: 600;
+                        font-family: "Inter", sans-serif;
+                    }
+
+                    .input-wrapper {
+                        position: relative;
+
+                        .icon {
+                            position: absolute;
+                            left: 1rem;
+                            top: 50%;
+                            transform: translateY(-50%);
+                            width: 18px;
+                            height: 18px;
+                            color: rgba(255, 255, 255, 0.3);
+                            transition: color 0.25s ease;
+                            pointer-events: none;
+                        }
+
+                        input {
+                            width: 100%;
+                            padding: 0.85rem 3rem 0.85rem 2.75rem;
+                            border-radius: 0.5rem;
+                            border: 1px solid rgba(255, 255, 255, 0.08);
+                            background: rgba(255, 255, 255, 0.04);
+                            color: white;
+                            font-size: 0.9rem;
+                            font-family: "Inter", sans-serif;
+                            transition: all 0.25s ease;
+
+                            &::placeholder {
+                                color: rgba(255, 255, 255, 0.22);
+                            }
+
+                            &:hover {
+                                border-color: rgba(255, 255, 255, 0.15);
+                                background: rgba(255, 255, 255, 0.06);
+                            }
+
+                            &:focus {
+                                outline: none;
+                                border-color: #e50914;
+                                background: rgba(255, 255, 255, 0.07);
+                                box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.12);
+                            }
+                        }
+
+
+                        &:has(input:focus) .icon {
+                            color: #e50914;
+                        }
+
+
+                        .toggle-password {
+                            position: absolute;
+                            right: 0.75rem;
+                            top: 50%;
+                            transform: translateY(-50%);
+                            background: none;
+                            border: none;
+                            cursor: pointer;
+                            padding: 0.25rem;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            border-radius: 0.25rem;
+                            transition: background 0.2s ease;
+
+                            .eye-icon {
+                                width: 18px;
+                                height: 18px;
+                                color: rgba(255, 255, 255, 0.3);
+                                transition: color 0.25s ease;
+                            }
+
+                            &:hover {
+                                background: rgba(255, 255, 255, 0.06);
+
+                                .eye-icon {
+                                    color: rgba(255, 255, 255, 0.6);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            .btns {
+                margin-top: 0.25rem;
+
+                button {
+                    font-family: "Inter", sans-serif;
+                    font-weight: 700;
+                    font-size: 0.82rem;
+                    letter-spacing: 0.12em;
+                    padding: 0.95rem 2rem;
+                    width: 100%;
+                    border-radius: 0.5rem;
+                    border: none;
+                    cursor: pointer;
+                    color: white;
+                    background: linear-gradient(135deg, #e50914 0%, #b20710 100%);
+                    box-shadow:
+                        0 4px 16px rgba(229, 9, 20, 0.25),
+                        0 1px 3px rgba(0, 0, 0, 0.3);
+                    transition: all 0.25s ease;
+
+                    &:hover {
+                        background: linear-gradient(135deg, #ff1a25 0%, #c4080f 100%);
+                        box-shadow:
+                            0 6px 24px rgba(229, 9, 20, 0.35),
+                            0 2px 6px rgba(0, 0, 0, 0.3);
+                        transform: translateY(-1px);
+                    }
+
+                    &:active {
+                        transform: translateY(0);
+                        box-shadow:
+                            0 2px 8px rgba(229, 9, 20, 0.2),
+                            0 1px 2px rgba(0, 0, 0, 0.3);
+                    }
+                }
+            }
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+
+            span {
+                flex: 1;
+                height: 1px;
+                background: rgba(255, 255, 255, 0.08);
+            }
+
+            p {
+                font-size: 0.72rem;
+                font-family: "Inter", sans-serif;
+                font-weight: 500;
+                color: rgba(255, 255, 255, 0.25);
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+            }
+        }
+
+
+        .sign-in-link {
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.2s ease;
-            margin-top: 1px;
+            gap: 0.35rem;
 
-            .check-icon {
-              width: 14px;
-              height: 14px;
-              color: white;
-              opacity: 0;
-              transform: scale(0.5);
-              transition: all 0.2s ease;
+            p {
+                font-size: 0.8rem;
+                font-family: "Inter", sans-serif;
+                color: rgba(255, 255, 255, 0.4);
             }
-          }
-
-          input[type="checkbox"]:checked + .custom-checkbox {
-            background: #e50914;
-            border-color: #e50914;
-            box-shadow: 0 0 8px rgba(229, 9, 20, 0.3);
-
-            .check-icon {
-              opacity: 1;
-              transform: scale(1);
-            }
-          }
-
-          input[type="checkbox"]:focus-visible + .custom-checkbox {
-            box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.2);
-          }
-
-          .terms-text {
-            font-size: 0.78rem;
-            font-family: "Inter", sans-serif;
-            color: rgba(255, 255, 255, 0.45);
-            line-height: 1.5;
 
             a {
-              color: #e50914;
-              text-decoration: none;
-              font-weight: 500;
-              transition: color 0.25s ease;
+                font-size: 0.8rem;
+                font-family: "Inter", sans-serif;
+                font-weight: 600;
+                color: #e50914;
+                text-decoration: none;
+                transition: all 0.25s ease;
 
-              &:hover {
-                color: #ff2d36;
-                text-decoration: underline;
-                text-underline-offset: 2px;
-              }
+                &:hover {
+                    color: #ff2d36;
+                    text-decoration: underline;
+                    text-underline-offset: 3px;
+                }
             }
-          }
         }
-      }
-
-      // ── Submit Button ───────────────────────────────────────────────────
-      .btns {
-        margin-top: 0.25rem;
-
-        button {
-          font-family: "Inter", sans-serif;
-          font-weight: 700;
-          font-size: 0.82rem;
-          letter-spacing: 0.12em;
-          padding: 0.95rem 2rem;
-          width: 100%;
-          border-radius: 0.5rem;
-          border: none;
-          cursor: pointer;
-          color: white;
-          background: linear-gradient(135deg, #e50914 0%, #b20710 100%);
-          box-shadow:
-            0 4px 16px rgba(229, 9, 20, 0.25),
-            0 1px 3px rgba(0, 0, 0, 0.3);
-          transition: all 0.25s ease;
-
-          &:hover {
-            background: linear-gradient(135deg, #ff1a25 0%, #c4080f 100%);
-            box-shadow:
-              0 6px 24px rgba(229, 9, 20, 0.35),
-              0 2px 6px rgba(0, 0, 0, 0.3);
-            transform: translateY(-1px);
-          }
-
-          &:active {
-            transform: translateY(0);
-            box-shadow:
-              0 2px 8px rgba(229, 9, 20, 0.2),
-              0 1px 2px rgba(0, 0, 0, 0.3);
-          }
-        }
-      }
     }
-
-    // ── Divider ─────────────────────────────────────────────────────────────
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-
-      span {
-        flex: 1;
-        height: 1px;
-        background: rgba(255, 255, 255, 0.08);
-      }
-
-      p {
-        font-size: 0.72rem;
-        font-family: "Inter", sans-serif;
-        font-weight: 500;
-        color: rgba(255, 255, 255, 0.25);
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-      }
-    }
-
-    // ── Sign In Link ────────────────────────────────────────────────────────
-    .sign-in-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-
-      p {
-        font-size: 0.8rem;
-        font-family: "Inter", sans-serif;
-        color: rgba(255, 255, 255, 0.4);
-      }
-
-      a {
-        font-size: 0.8rem;
-        font-family: "Inter", sans-serif;
-        font-weight: 600;
-        color: #e50914;
-        text-decoration: none;
-        transition: all 0.25s ease;
-
-        &:hover {
-          color: #ff2d36;
-          text-decoration: underline;
-          text-underline-offset: 3px;
-        }
-      }
-    }
-
-    // ── Perks ───────────────────────────────────────────────────────────────
-    .perks {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1.75rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-
-      .perk {
-        display: flex;
-        align-items: center;
-        gap: 0.35rem;
-
-        .perk-icon {
-          width: 14px;
-          height: 14px;
-          color: #e50914;
-        }
-
-        span {
-          font-size: 0.72rem;
-          font-family: "Inter", sans-serif;
-          font-weight: 500;
-          color: rgba(255, 255, 255, 0.4);
-          letter-spacing: 0.02em;
-        }
-      }
-    }
-  }
 }
 
-// ── Responsive ──────────────────────────────────────────────────────────────
 @media (max-width: 480px) {
-  .register-page-wrapper .register-container {
-    margin: 0 0.5rem;
-    padding: 2rem 1.75rem;
+    .register-page-wrapper .register-container {
+        margin: 0 0.5rem;
+        padding: 2rem 1.75rem;
 
-    .perks {
-      flex-direction: column;
-      gap: 0.5rem;
+        .perks {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
     }
-  }
 }

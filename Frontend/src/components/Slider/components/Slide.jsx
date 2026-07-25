@@ -1,49 +1,49 @@
 import React from "react";
 import "../styles/slide.scss";
 import { RiStarFill,RiPlayFill } from "@remixicon/react";
-const Slide = ({ slide }) => {
+const Slide = ({ movie }) => {
   return (
     <div className="slide">
-      <img src={slide.image} alt={slide.title} />
+      <img src={movie.image} alt={movie.title} />
       <div className="left-gradient">
         <div className="content">
           <div className="title">
-            <h1>{slide.title}</h1>
+            <h1>{movie.title}</h1>
           </div>
           <div className="info">
             <div className="year">
               <span>
-                {slide.year}
+                {movie.year}
                 <span className="dot">•</span>
               </span>
             </div>
             <div className="director">
               <span>
-                {slide.director}
+                {movie.director}
                 <span className="dot">•</span>
               </span>
             </div>
             <div className="duration">
               <span>
-                {slide.duration}
+                {movie.duration}
                 <span className="dot">•</span>
               </span>
             </div>
             <div className="rating">
               <span>
-                {slide.rating}
+                {movie.rating}
                 <span className="dot">•</span>
               </span>
             </div>
             <div className="imdb">
               <span className="imdb">
                 <RiStarFill />
-                {slide.imdb}
+                {movie.imdb}
               </span>
             </div>
           </div>
           <div className="description">
-            <p>{slide.description}</p>
+            <p>{movie.description}</p>
           </div>
         <div className="btns">
           <button className="play"><RiPlayFill /></button>

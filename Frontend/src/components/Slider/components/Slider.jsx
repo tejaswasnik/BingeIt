@@ -5,10 +5,9 @@ import "swiper/css";
 import "swiper/css/pagination";
 
 import "../styles/slider.scss";
-import slides from "../components/slides.js";
 import { Pagination } from "swiper/modules";
 import Slide from "./Slide.jsx";
-export default function Slider() {
+export default function Slider({ movies }) {
   return (
     <div className="slider-shell">
       <Swiper
@@ -20,9 +19,9 @@ export default function Slider() {
         modules={[Pagination]}
         className="mySwiper"
       >
-        {slides.map((slide) => (
-          <SwiperSlide key={slide.id}>
-            <Slide slide={slide} />
+        {movies.map((movie) => (
+          <SwiperSlide key={movie.id}>
+            <Slide movie={movie} />
           </SwiperSlide>
         ))}
       </Swiper>

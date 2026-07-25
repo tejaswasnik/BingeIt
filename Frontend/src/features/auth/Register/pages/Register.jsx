@@ -44,7 +44,7 @@ const Register = () => {
         <div className="form-wrapper">
           <form action="#">
             <div className="inputs">
-              {/* Full Name */}
+
               <div className="form-input">
                 <label htmlFor="register-name">Full Name</label>
                 <div className="input-wrapper">
@@ -59,7 +59,7 @@ const Register = () => {
                 </div>
               </div>
 
-              {/* Email */}
+
               <div className="form-input">
                 <label htmlFor="register-email">Email Address</label>
                 <div className="input-wrapper">
@@ -74,7 +74,7 @@ const Register = () => {
                 </div>
               </div>
 
-              {/* Password */}
+
               <div className="form-input">
                 <label htmlFor="register-password">Password</label>
                 <div className="input-wrapper">
@@ -102,8 +102,6 @@ const Register = () => {
                   </button>
                 </div>
               </div>
-
-              {/* Confirm Password */}
               <div className="form-input">
                 <label htmlFor="register-confirm-password">
                   Confirm Password
@@ -136,7 +134,6 @@ const Register = () => {
             </div>
 
 
-            {/* Submit */}
             <div className="btns">
               <button type="submit" id="register-submit-btn">
                 CREATE ACCOUNT

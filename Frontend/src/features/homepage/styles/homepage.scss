@@ -1,0 +1,75 @@
+$bg-primary: #0a0a0a;
+$bg-card: #111;
+$text-primary: #f0f0f0;
+$text-secondary: #a0a0a0;
+$text-muted: #555;
+$accent-red: #e50914;
+$accent-red-hover: #ff1a25;
+$border-subtle: rgba(255, 255, 255, 0.07);
+$border-light: rgba(255, 255, 255, 0.12);
+$radius-sm: 6px;
+$radius-md: 10px;
+$shadow-card: 0 4px 20px rgba(0, 0, 0, 0.5);
+
+
+.homepage {
+    background: $bg-primary;
+    min-height: 100vh;
+    color: $text-primary;
+    font-family: "Inter", sans-serif;
+    overflow-x: hidden;
+
+    &__content {
+        padding: 20px 0 0;
+    }
+}
+.homepage-footer {
+    padding: 36px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid $border-subtle;
+    margin-top: 24px;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+        padding: 32px 24px;
+    }
+
+    &__brand {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 1.3rem;
+        letter-spacing: 3px;
+        color: $text-primary;
+
+        span {
+            color: $accent-red;
+        }
+    }
+
+    &__links {
+        display: flex;
+        gap: 28px;
+
+        @media (max-width: 640px) {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        a {
+            font-size: 0.72rem;
+            color: $text-muted;
+            text-decoration: none;
+            letter-spacing: 0.3px;
+            transition: color 0.2s ease;
+
+            &:hover {
+                color: $text-primary;
+            }
+        }
+    }
+}
