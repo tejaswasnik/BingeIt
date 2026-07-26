@@ -34,10 +34,31 @@ const MovieDetails = () => {
   };
 
   const servers = [
-    { id: "vidlink", name: "Server 1 (VidLink)", url: `https://vidlink.pro/movie/${id}` },
-    { id: "vidzee", name: "Server 2 (VidZee)", url: `https://player.vidzee.wtf/embed/movie/${id}` },
-    { id: "videasy", name: "Server 3 (Videasy)", url: `https://player.videasy.net/movie/${id}` },
-    { id: "vidking", name: "Server 4 (VidKing)", url: `https://www.vidking.net/embed/movie/${id}` },
+    {
+      id: "vidlink",
+      name: "Server 1 (VidLink)",
+      url: `https://vidlink.pro/movie/${id}`,
+    },
+    {
+      id: "vidzee",
+      name: "Server 2 (VidZee)",
+      url: `https://player.vidzee.wtf/embed/movie/${id}`,
+    },
+    {
+      id: "videasy",
+      name: "Server 3 (Videasy)",
+      url: `https://player.videasy.net/movie/${id}`,
+    },
+    {
+      id: "vidking",
+      name: "Server 4 (VidKing)",
+      url: `https://www.vidking.net/embed/movie/${id}`,
+    },
+    {
+      id: "vidup",
+      name: "Server 5 (VidUP)",
+      url: `https://vidup.to/movie/${id}?autoPlay=true`,
+    },
   ];
   if (loading) {
     return <h1>Loading...</h1>;
@@ -123,17 +144,19 @@ const MovieDetails = () => {
                 <button
                   className="hero__btn hero__btn--trailer"
                   id="trailer-btn"
+                  onClick={() => {
+                    if (movie.trailer) {
+                      window.open(
+                        movie.trailer,
+                        "_blank",
+                        "noopener,noreferrer",
+                      );
+                    }
+                  }}
                 >
-                  <RiMovie2Line size={18} />
-                  Trailer
+                  <RiMovie2Line size={18} /> Trailer
                 </button>
                 <div className="hero__icon-actions">
-                  <button className="hero__icon-btn" aria-label="Share">
-                    <RiShareLine size={18} />
-                  </button>
-                  <button className="hero__icon-btn" aria-label="Download">
-                    <RiDownloadLine size={18} />
-                  </button>
                   <button className="hero__icon-btn" aria-label="Favourite">
                     <RiHeartLine size={18} />
                   </button>
@@ -182,8 +205,11 @@ const MovieDetails = () => {
             {servers.map((server, idx) => (
               <button
                 key={server.id}
-                className={`player-section__server-btn ${activeServer === idx ? "player-section__server-btn--active" : ""
-                  }`}
+                className={`player-section__server-btn ${
+                  activeServer === idx
+                    ? "player-section__server-btn--active"
+                    : ""
+                }`}
                 onClick={() => setActiveServer(idx)}
               >
                 <RiTv2Line size={16} />

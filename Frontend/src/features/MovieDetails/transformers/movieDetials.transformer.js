@@ -1,18 +1,14 @@
-export const transformMovieDetails = (movie, credits) => {
-  const director = credits.crew.find(
-    (member) => member.job === "Director"
-  );
+export const transformMovieDetails = (movie, credits, trailer) => {
+  const director = credits.crew.find((member) => member.job === "Director");
 
   const writers = credits.crew.filter(
     (member) =>
       member.job === "Writer" ||
       member.job === "Screenplay" ||
-      member.job === "Story"
+      member.job === "Story",
   );
 
-  const producers = credits.crew.filter(
-    (member) => member.job === "Producer"
-  );
+  const producers = credits.crew.filter((member) => member.job === "Producer");
 
   return {
     id: movie.id,
@@ -31,6 +27,7 @@ export const transformMovieDetails = (movie, credits) => {
 
     year: movie.release_date?.split("-")[0] ?? "N/A",
 
+    trailer: trailer,
     genre: movie.genres.map((g) => g.name),
 
     director: director?.name ?? "Unknown Director",
@@ -38,7 +35,6 @@ export const transformMovieDetails = (movie, credits) => {
     writers: writers.map((writer) => writer.name),
 
     producers: producers.map((producer) => producer.name),
-
     cast: credits.cast.slice(0, 10).map((actor) => ({
       id: actor.id,
       name: actor.name,
